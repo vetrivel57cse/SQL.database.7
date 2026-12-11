@@ -1,0 +1,10 @@
+SELECT * FROM students2
+WHERE department = 'CSE';
+
+
+SELECT * FROM students2
+WHERE skills @> '["Python"]';
+
+
+SELECT * FROM students2
+WHERE is_active = TRUE AND marks >= 90;
