@@ -1,0 +1,30 @@
+CREATE TABLE students2 (
+    id INTEGER,
+    name TEXT,
+    department TEXT,
+    marks INTEGER,
+    is_active BOOLEAN,
+    skills JSONB
+);
+
+INSERT INTO students2 VALUES
+(1, 'Karthik', 'CSE', 96, TRUE, '["Python","SQL"]'),
+(2, 'Sanjay', 'ECE', 82, TRUE, '["Java","HTML"]'),
+(3, 'Nithya', 'IT', 90, FALSE, '["C","SQL"]'),
+(4, 'Praveen', 'CSE', 93, TRUE, '["Java","CSS"]'),
+(5, 'Keerthana', 'ECE', 87, FALSE, '["Python","HTML"]'),
+(6, 'Manoj', 'CSE', 75, TRUE, '["SQL","C"]'),
+(7, 'Divya', 'IT', 99, TRUE, '["Java","Python"]'),
+(8, 'Ramesh', 'CSE', 91, FALSE, '["SQL","HTML"]'),
+(9, 'Priya', 'ECE', 88, TRUE, '["C","CSS"]'),
+(10, 'Arun', 'IT', 95, TRUE, '["Python","SQL"]');
+
+CREATE INDEX idx2_department
+ON students2(department);
+
+CREATE INDEX idx2_skills
+ON students2 USING GIN(skills);
+
+CREATE INDEX idx2_active
+ON students2(marks)
+WHERE is_active = TRUE;
